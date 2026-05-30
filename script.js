@@ -168,6 +168,7 @@ function initRotatingCounter() {
   }
 
   const startDate = new Date('2020-06-05T00:00:00');
+  var index = 0;
 
   function refreshCounter() {
     const now = new Date();
@@ -193,9 +194,13 @@ function initRotatingCounter() {
       [secondVal, 'sekunde']
     ];
 
-    const randomIndex = Math.floor(Math.random() * values.length);
-    counterValue.textContent = values[randomIndex][0];
-    counterUnit.textContent = values[randomIndex][1];
+    if(index >= values.length) {
+      index = 0;
+    }
+
+    counterValue.textContent = values[index][0];
+    counterUnit.textContent = values[index][1];
+    index++;
   }
 
   refreshCounter();
