@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naše malo putovanje</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="floating-random" id="floatingRandom" aria-hidden="true"></div>
+
+    <header class="top-progress">
+      <p class="progress-title">Album uspomena</p>
+      <div
+        class="progress-dots"
+        id="progressDots"
+        aria-label="Napredak kroz uspomene"
+      >
+        ○ ○ ○ ○ ○ ○ ○
+      </div>
+    </header>
+
+    <main class="book" id="book">
+      <section
+        class="page page-active landing"
+        data-page="landing"
+        data-step="0"
+      >
+        <div class="bg-decoration flowers"></div>
+        <div class="bg-decoration hearts"></div>
+        <article class="card landing-card fade-up">
+          <h1>Za jednu jako posebnu osobu ❤️</h1>
+          <p class="lead">
+            6 godina uspomena, putovanja, smijeha i trenutaka koje nikad neću
+            zaboraviti.
+          </p>
+          <p class="sub">Klikni i kreni na naše malo putovanje.</p>
+          <button class="btn btn-primary" data-next>Počni</button>
+        </article>
+      </section>
+
+      <section class="page memory rijeka" data-page="rijeka" data-step="1">
+        <div class="bg-decoration waves"></div>
+        <div class="bg-decoration shells"></div>
+        <div class="layout stack-layout fade-up">
+          <figure class="photo polaroid rotate-left">
+            <img src="images/rijeka1.jpeg" alt="Rijeka" />
+          </figure>
+          <article class="note handwritten">
+            <h2>Rijeka ❤️</h2>
+            <p>Naše prvo putovanje, a meni vjerojatno i dalje najdraže.</p>
+          </article>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page memory pula" data-page="pula" data-step="2">
+        <div class="bg-decoration sunset"></div>
+        <div class="bg-decoration columns"></div>
+        <div class="layout diary-layout fade-up">
+          <article class="journal">
+            <h2>Pula</h2>
+            <p>
+              Iako je bilo malo naporno i dalje sam uživao svaki dan s tobom.
+            </p>
+          </article>
+          <div class="taped-photos">
+            <figure class="photo tape top-left">
+              <img src="images/pula1.jpeg" alt="Pula 1" />
+            </figure>
+            <figure class="photo tape top-right">
+              <img src="images/pula2.jpeg" alt="Pula 2" />
+            </figure>
+          </div>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page memory vodice" data-page="vodice" data-step="3">
+        <div class="bg-decoration palms"></div>
+        <div class="layout split-layout fade-up">
+          <figure
+            class="photo soft-rect left-image"
+            data-caption="Vodice"
+          ></figure>
+          <article class="text-card">
+            <h2>Vodice ☀️</h2>
+            <p>
+              Čak i ako smo obišli sve najljepše dijelove Dalmacije, ti si mi
+              bila najljepši dio.
+            </p>
+          </article>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page memory sziget" data-page="sziget" data-step="4">
+        <div class="bg-decoration lights"></div>
+        <div class="bg-decoration flags"></div>
+        <div class="layout festival-layout fade-up">
+          <figure
+            class="photo ticket-style"
+            data-caption="Sziget Ticket"
+          ></figure>
+          <article class="festival-copy">
+            <h2>Sziget 🎵</h2>
+            <p>
+              Iako smo bili godinu ranije u Budimpešti, ovaj put mi je bio puno
+              draži.
+            </p>
+          </article>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page memory bled" data-page="bled" data-step="5">
+        <div class="bg-decoration mountains parallax" aria-hidden="true"></div>
+        <div class="layout postcard-layout fade-up">
+          <figure class="photo hero-photo" data-caption="Bled"></figure>
+          <article class="postcard">
+            <h2>Bled 🏔️</h2>
+            <p>Isplanirano na brzinu, ali i dalje jedan jako lijep vikend.</p>
+          </article>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page memory prag" data-page="prag" data-step="6">
+        <div class="bg-decoration night-sky"></div>
+        <div class="bg-decoration lanterns"></div>
+        <div class="layout collage-layout fade-up">
+          <div class="collage">
+            <figure
+              class="photo collage-photo rotate-left"
+              data-caption="Prag 1"
+            ></figure>
+            <figure
+              class="photo collage-photo rotate-right"
+              data-caption="Prag 2"
+            ></figure>
+            <figure
+              class="photo collage-photo rotate-small"
+              data-caption="Prag 3"
+            ></figure>
+            <figure
+              class="photo collage-photo rotate-opposite"
+              data-caption="Prag 4"
+            ></figure>
+          </div>
+          <article class="prague-copy">
+            <h2>Prag ✨</h2>
+            <p>Najljepši grad koji smo za sada posjetili zajedno.</p>
+            <p class="extra-line">Ali najdraži dio svakog putovanja si ti.</p>
+          </article>
+        </div>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-next>Dalje</button>
+        </nav>
+      </section>
+
+      <section class="page ending" data-page="finale" data-step="7">
+        <div class="bg-decoration finale-glow"></div>
+        <article class="ending-wrap fade-up">
+          <h2>Hvala što me trpiš ❤️</h2>
+          <p class="ending-text">
+            Za sve dane kad sam bio majmun, seljačina, pomalo glup i naporan.<br />Hvala
+            što si bila uz mene.
+          </p>
+
+          <div class="counter-area">
+            <div class="flip-counter" id="flipCounter">
+              <span class="value" id="counterValue">0</span>
+              <span class="unit" id="counterUnit">godina</span>
+            </div>
+            <p class="counter-hint">
+              Od 05.06.2020. zajedno prolazimo kroz sve.
+            </p>
+          </div>
+
+          <div class="gift-area" id="giftArea">
+            <button
+              class="gift-box"
+              id="giftBox"
+              aria-label="Otkrij iznenađenje"
+            >
+              <span class="gift-lid"></span>
+              <span class="gift-base"></span>
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-label">Otkrij iznenađenje</span>
+            </button>
+            <div class="coupon" id="coupon" aria-hidden="true">
+              <h3>Kupon vrijedan 20 €</h3>
+              <p>Ovaj kupon možeš iskoristiti za nešto što poželiš.</p>
+              <small>Vrijedi zauvijek ❤️</small>
+            </div>
+          </div>
+        </article>
+        <nav class="nav-row">
+          <button class="btn btn-secondary" data-prev>Nazad</button>
+          <button class="btn btn-primary" data-restart>Početak</button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
