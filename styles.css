@@ -92,7 +92,10 @@ p {
   visibility: hidden;
   transform: perspective(1200px) rotateY(14deg) translateX(40px);
   transform-origin: left center;
-  transition: opacity 0.65s ease, transform 0.75s ease, visibility 0s linear 0.75s;
+  transition:
+    opacity 0.65s ease,
+    transform 0.75s ease,
+    visibility 0s linear 0.75s;
   overflow: hidden;
 }
 
@@ -101,7 +104,11 @@ p {
   position: absolute;
   inset: 0;
   z-index: -3;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.12));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.12)
+  );
 }
 
 .page-active {
@@ -117,7 +124,8 @@ p {
 }
 
 .landing {
-  background: radial-gradient(circle at 15% 20%, #ffeaf1, transparent 42%),
+  background:
+    radial-gradient(circle at 15% 20%, #ffeaf1, transparent 42%),
     radial-gradient(circle at 78% 30%, #ffe7d8, transparent 40%),
     linear-gradient(145deg, var(--cream), var(--pink));
 }
@@ -147,10 +155,11 @@ p {
 }
 
 .ending {
-  background: radial-gradient(circle at 18% 18%, #ffe4f0, transparent 48%),
+  background:
+    radial-gradient(circle at 18% 18%, #ffe4f0, transparent 48%),
     radial-gradient(circle at 84% 25%, #e8ddff, transparent 43%),
     linear-gradient(148deg, #fff8ed, #ffe5f2 58%, #efe3ff);
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .card,
@@ -214,26 +223,97 @@ p {
 
 .photo {
   position: relative;
-  width: 75%;
   max-width: 150%;
-  aspect-ratio: 3 / 4;
   max-height: 360px;
   border-radius: var(--radius-md);
-  background: linear-gradient(140deg, rgba(255, 191, 214, 0.62), rgba(189, 221, 255, 0.6)),
-    radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.75), transparent 40%);
+  background:
+    linear-gradient(
+      140deg,
+      rgba(255, 191, 214, 0.62),
+      rgba(189, 221, 255, 0.6)
+    ),
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.75),
+      transparent 40%
+    );
   box-shadow: 0 12px 18px rgba(87, 77, 103, 0.18);
   overflow: hidden;
   margin: 0 auto;
 }
 
-.photo::before {
+.photobl {
+  position: relative;
+  width: 75%;
+  max-width: 150%;
+  aspect-ratio: 3/4;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(
+      140deg,
+      rgba(255, 191, 214, 0.62),
+      rgba(189, 221, 255, 0.6)
+    ),
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.75),
+      transparent 40%
+    );
+  box-shadow: 0 12px 18px rgba(87, 77, 103, 0.18);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.photo::before,
+.photobl::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.22), transparent 58%);
 }
 
-.photo::after {
+.photo::after,
+.photobl::after {
+  content: attr(data-caption);
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.65rem;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.photori {
+  position: relative;
+  max-width: 150%;
+  aspect-ratio: 3 / 4;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(
+      140deg,
+      rgba(255, 191, 214, 0.62),
+      rgba(189, 221, 255, 0.6)
+    ),
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.75),
+      transparent 40%
+    );
+  box-shadow: 0 12px 18px rgba(87, 77, 103, 0.18);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.photori::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.22), transparent 58%);
+}
+
+.photori::after {
   content: attr(data-caption);
   position: absolute;
   left: 0.8rem;
@@ -269,13 +349,14 @@ p {
 .diary-layout {
   margin: auto;
   width: min(820px, 100%);
-  gap: 1.2rem;
+  gap: 3.5rem;
   display: grid;
   grid-template-columns: 1fr;
 }
 
 .journal {
-  background: repeating-linear-gradient(
+  background:
+    repeating-linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.95) 0,
       rgba(255, 255, 255, 0.95) 27px,
@@ -562,7 +643,9 @@ p {
   box-shadow: var(--shadow);
   padding: 1rem;
   opacity: 0;
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
   z-index: 50;
   pointer-events: none;
 }
@@ -580,7 +663,9 @@ p {
   font-weight: 600;
   padding: 0.8rem 1.4rem;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .btn-primary {
@@ -635,61 +720,157 @@ p {
 }
 
 .flowers::before {
-  background-image: radial-gradient(circle at 8% 20%, rgba(255, 193, 224, 0.9) 0 6px, transparent 7px),
-    radial-gradient(circle at 87% 16%, rgba(229, 202, 255, 0.9) 0 6px, transparent 7px),
-    radial-gradient(circle at 80% 86%, rgba(255, 209, 194, 0.9) 0 7px, transparent 8px);
+  background-image:
+    radial-gradient(
+      circle at 8% 20%,
+      rgba(255, 193, 224, 0.9) 0 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at 87% 16%,
+      rgba(229, 202, 255, 0.9) 0 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at 80% 86%,
+      rgba(255, 209, 194, 0.9) 0 7px,
+      transparent 8px
+    );
   animation: drift 18s linear infinite alternate;
 }
 
 .hearts::before {
-  background-image: radial-gradient(circle at 15% 85%, rgba(255, 173, 210, 0.8) 0 5px, transparent 6px),
-    radial-gradient(circle at 90% 70%, rgba(255, 173, 210, 0.8) 0 5px, transparent 6px);
+  background-image:
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(255, 173, 210, 0.8) 0 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 90% 70%,
+      rgba(255, 173, 210, 0.8) 0 5px,
+      transparent 6px
+    );
 }
 
 .waves::before {
-  background: repeating-radial-gradient(circle at 50% 102%, rgba(134, 195, 234, 0.26) 0 24px, transparent 25px 42px);
+  background: repeating-radial-gradient(
+    circle at 50% 102%,
+    rgba(134, 195, 234, 0.26) 0 24px,
+    transparent 25px 42px
+  );
   animation: wave 8s ease-in-out infinite;
 }
 
 .shells::before {
-  background-image: radial-gradient(circle at 7% 89%, rgba(255, 223, 204, 0.95) 0 9px, transparent 10px),
-    radial-gradient(circle at 92% 82%, rgba(255, 235, 198, 0.95) 0 9px, transparent 10px),
-    radial-gradient(circle at 87% 8%, rgba(255, 195, 218, 0.8) 0 7px, transparent 8px);
+  background-image:
+    radial-gradient(
+      circle at 7% 89%,
+      rgba(255, 223, 204, 0.95) 0 9px,
+      transparent 10px
+    ),
+    radial-gradient(
+      circle at 92% 82%,
+      rgba(255, 235, 198, 0.95) 0 9px,
+      transparent 10px
+    ),
+    radial-gradient(
+      circle at 87% 8%,
+      rgba(255, 195, 218, 0.8) 0 7px,
+      transparent 8px
+    );
 }
 
 .sunset::before {
-  background: radial-gradient(circle at 50% 9%, rgba(255, 195, 152, 0.43), transparent 35%);
+  background: radial-gradient(
+    circle at 50% 9%,
+    rgba(255, 195, 152, 0.43),
+    transparent 35%
+  );
 }
 
 .columns::before {
-  background-image: linear-gradient(to right, transparent 12%, rgba(188, 153, 127, 0.23) 12% 14%, transparent 14% 20%, rgba(188, 153, 127, 0.23) 20% 22%, transparent 22%);
+  background-image: linear-gradient(
+    to right,
+    transparent 12%,
+    rgba(188, 153, 127, 0.23) 12% 14%,
+    transparent 14% 20%,
+    rgba(188, 153, 127, 0.23) 20% 22%,
+    transparent 22%
+  );
   background-size: 140px 100%;
   opacity: 0.2;
 }
 
 .palms::before {
-  background-image: radial-gradient(circle at 11% 16%, rgba(133, 191, 177, 0.4), transparent 30%),
-    radial-gradient(circle at 92% 78%, rgba(133, 191, 177, 0.32), transparent 34%);
+  background-image:
+    radial-gradient(
+      circle at 11% 16%,
+      rgba(133, 191, 177, 0.4),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 92% 78%,
+      rgba(133, 191, 177, 0.32),
+      transparent 34%
+    );
 }
 
 .lights::before {
-  background-image: radial-gradient(circle at 10% 12%, rgba(255, 245, 179, 0.85) 0 4px, transparent 5px),
-    radial-gradient(circle at 31% 14%, rgba(255, 201, 218, 0.85) 0 4px, transparent 5px),
-    radial-gradient(circle at 52% 10%, rgba(204, 188, 255, 0.85) 0 4px, transparent 5px),
-    radial-gradient(circle at 76% 13%, rgba(255, 233, 177, 0.85) 0 4px, transparent 5px),
-    radial-gradient(circle at 91% 11%, rgba(255, 193, 221, 0.85) 0 4px, transparent 5px);
+  background-image:
+    radial-gradient(
+      circle at 10% 12%,
+      rgba(255, 245, 179, 0.85) 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 31% 14%,
+      rgba(255, 201, 218, 0.85) 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 52% 10%,
+      rgba(204, 188, 255, 0.85) 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 76% 13%,
+      rgba(255, 233, 177, 0.85) 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 91% 11%,
+      rgba(255, 193, 221, 0.85) 0 4px,
+      transparent 5px
+    );
   animation: twinkle 4.8s ease-in-out infinite;
 }
 
 .flags::before {
-  background: linear-gradient(160deg, transparent 40%, rgba(255, 255, 255, 0.35) 41% 43%, transparent 44%);
+  background: linear-gradient(
+    160deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 41% 43%,
+    transparent 44%
+  );
   opacity: 0.38;
 }
 
 .mountains::before {
-  background: linear-gradient(to top, rgba(169, 207, 222, 0.45), transparent 40%),
-    linear-gradient(130deg, transparent 46%, rgba(149, 187, 199, 0.34) 47% 54%, transparent 55%),
-    linear-gradient(235deg, transparent 40%, rgba(149, 187, 199, 0.28) 41% 50%, transparent 51%);
+  background:
+    linear-gradient(to top, rgba(169, 207, 222, 0.45), transparent 40%),
+    linear-gradient(
+      130deg,
+      transparent 46%,
+      rgba(149, 187, 199, 0.34) 47% 54%,
+      transparent 55%
+    ),
+    linear-gradient(
+      235deg,
+      transparent 40%,
+      rgba(149, 187, 199, 0.28) 41% 50%,
+      transparent 51%
+    );
 }
 
 .parallax {
@@ -698,23 +879,66 @@ p {
 }
 
 .night-sky::before {
-  background-image: radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
-    radial-gradient(circle at 31% 22%, rgba(255, 255, 255, 0.85) 0 2px, transparent 3px),
-    radial-gradient(circle at 55% 14%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
-    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px),
-    radial-gradient(circle at 88% 13%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px);
+  background-image:
+    radial-gradient(
+      circle at 15% 18%,
+      rgba(255, 255, 255, 0.9) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 31% 22%,
+      rgba(255, 255, 255, 0.85) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 55% 14%,
+      rgba(255, 255, 255, 0.9) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(255, 255, 255, 0.8) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 88% 13%,
+      rgba(255, 255, 255, 0.9) 0 2px,
+      transparent 3px
+    );
   animation: twinkle 6s ease-in-out infinite;
 }
 
 .lanterns::before {
-  background-image: radial-gradient(circle at 18% 50%, rgba(255, 218, 179, 0.42) 0 18px, transparent 20px),
-    radial-gradient(circle at 84% 45%, rgba(255, 196, 226, 0.4) 0 16px, transparent 18px);
+  background-image:
+    radial-gradient(
+      circle at 18% 50%,
+      rgba(255, 218, 179, 0.42) 0 18px,
+      transparent 20px
+    ),
+    radial-gradient(
+      circle at 84% 45%,
+      rgba(255, 196, 226, 0.4) 0 16px,
+      transparent 18px
+    );
 }
 
 .finale-glow::before {
-  background-image: radial-gradient(circle at 15% 22%, rgba(255, 212, 233, 0.68), transparent 35%),
-    radial-gradient(circle at 85% 18%, rgba(226, 214, 255, 0.7), transparent 33%),
-    radial-gradient(circle at 52% 82%, rgba(255, 231, 195, 0.7), transparent 36%);
+  background-image:
+    radial-gradient(
+      circle at 15% 22%,
+      rgba(255, 212, 233, 0.68),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 18%,
+      rgba(226, 214, 255, 0.7),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at 52% 82%,
+      rgba(255, 231, 195, 0.7),
+      transparent 36%
+    );
   animation: drift 17s ease-in-out infinite alternate;
 }
 
@@ -915,4 +1139,20 @@ p {
 .prag {
   width: 100%;
   height: auto;
+}
+
+.collage-photo,
+.collage-photo2 {
+  width: 90%;
+}
+
+@media (max-width: 576px) {
+  .collage-photo,
+  .collage-photo2 {
+    width: 90%;
+  }
+
+  .photobl {
+    width: 90%;
+  }
 }
